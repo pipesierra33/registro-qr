@@ -1,1 +1,40 @@
-https://script.google.com/macros/s/AKfycbxkd_EQUP1KZ_s2FYuGgSxQkQm94TCW13fVaDEIHRS-MgfbLjKqYFT5OHO5wrzSwdg_/exec?codigo=
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Escaneo de Llegadas Tarde</title>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+  <style>
+    body { font-family: Arial; text-align: center; padding: 20px; }
+    #reader { width: 300px; margin: auto; }
+    #mensaje { margin-top: 20px; font-weight: bold; color: green; }
+  </style>
+</head>
+<body>
+
+<h2>Escanear QR - Llegadas Tarde</h2>
+<div id="reader"></div>
+<div id="mensaje"></div>
+
+<script>
+  // Reemplaza TU_ID por tu ID real de Apps Script /exec
+  const URL_BASE = "https://script.google.com/macros/s/AKfycbxkd_EQUP1KZ_s2FYuGgSxQkQm94TCW13fVaDEIHRS-MgfbLjKqYFT5OHO5wrzSwdg_/exec?codigo=";  
+  const mensaje = document.getElementById("mensaje");
+
+  function onScanSuccess(decodedText) {
+    const codigo = decodedText.trim();
+    const url = URL_BASE + encodeURIComponent(codigo);
+
+    mensaje.textContent = "Registrando asistencia…";
+
+    // Abrir la URL en la misma pestaña para que registre directamente en Sheets
+    window.location.href = url;
+  }
+
+  // Configuración del lector
+  const scanner = new Html5QrcodeScanner("reader", { fps: 10, qrbox: 250 });
+  scanner.render(onScanSuccess);
+</script>
+
+</body>
+</html>
